@@ -4,6 +4,8 @@ import com.example.demo.dto.CreateOrderRequest;
 import com.example.demo.dto.OrderDto;
 import com.example.demo.service.OrderService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,13 +26,13 @@ public class OrderController {
     }
 
     @PostMapping
-    public OrderDto createOrder(@Valid @RequestBody CreateOrderRequest request) {
-        return orderService.createOrder(request);
+    public ResponseEntity<OrderDto> createOrder(@Valid @RequestBody CreateOrderRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(orderService.createOrder(request));
     }
 
     @GetMapping("/user")
-    public List<OrderDto> getOrdersByUserName(@RequestParam String name) {
-        return orderService.findOrdersByUserName(name);
+    public ResponseEntity<List<OrderDto>> getOrdersByUserName(@RequestParam(name = "name") String name) {
+        return ResponseEntity.ok(orderService.findOrdersByUserName(name));
     }
 }
 

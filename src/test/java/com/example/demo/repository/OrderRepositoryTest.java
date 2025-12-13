@@ -6,33 +6,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
-@Testcontainers
 class OrderRepositoryTest {
-
-    @Container
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16")
-            .withDatabaseName("demo_db")
-            .withUsername("postgres")
-            .withPassword("password");
-
-    @DynamicPropertySource
-    static void dataSourceConfig(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", postgres::getJdbcUrl);
-        registry.add("spring.datasource.username", postgres::getUsername);
-        registry.add("spring.datasource.password", postgres::getPassword);
-        registry.add("spring.jpa.hibernate.ddl-auto", () -> "create-drop");
-    }
 
     @Autowired
     private OrderRepository orderRepository;
@@ -40,29 +20,42 @@ class OrderRepositoryTest {
     @Autowired
     private UserRepository userRepository;
 
-    private User john;
-
     @BeforeEach
-    void setup() {
+    void setUp() {
         orderRepository.deleteAll();
         userRepository.deleteAll();
-
-        john = new User();
-        john.setName("Shahul");
-        john.setEmail("shahul@gmail.com");
-        john = userRepository.save(john);
-
-        Orders order = new Orders();
-        order.setItem("Book");
-        order.setUser(john);
-        orderRepository.save(order);
     }
 
     @Test
-    void shouldFindOrdersByUserName() {
-        List<Orders> results = orderRepository.findOrdersByUserName("John");
-        assertThat(results).hasSize(1);
-        assertThat(results.get(0).getUser().getId()).isEqualTo(john.getId());
+    void findOrdersByUserName_ShouldReturnOrdersForMatchingUser() {
+        User user = new User();
+        user.setName("Shahul");
+        user.setEmail("shahul@gmail.com");
+        userRepository.save(user);
+
+        Orders order1 = new Orders();
+        order1.setItem("Laptop");
+        order1.setUser(user);
+        orderRepository.save(order1);
+
+        Orders order2 = new Orders();
+        order2.setItem("Mouse");
+        order2.setUser(user);
+        orderRepository.save(order2);
+
+        User otherUser = new User();
+        otherUser.setName("Jane Doe");
+        otherUser.setEmail("jane@test.com");
+        userRepository.save(otherUser);
+        
+        Orders order3 = new Orders();
+        order3.setItem("Keyboard");
+        order3.setUser(otherUser);
+        orderRepository.save(order3);
+
+        List<Orders> results = orderRepository.findOrdersByUserName("Shahul");
+
+        assertThat(results).hasSize(2);
+        assertThat(results).extracting(Orders::getItem).containsExactlyInAnyOrder("Laptop", "Mouse");
     }
 }
-

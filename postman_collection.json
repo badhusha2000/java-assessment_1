@@ -7,98 +7,216 @@
   },
   "item": [
     {
-      "name": "Create User",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Shahul\",\n  \"email\": \"shahul@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users"
+              ]
+            }
           }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Shahul\",\n  \"email\": \"shahul@gmail.com\"\n}"
         },
-        "url": {
-          "raw": "http://localhost:8080/users",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["users"]
-        }
-      }
-    },
-    {
-      "name": "Search Users",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://localhost:8080/users/search?name=John&page=0&size=10",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["users", "search"],
-          "query": [
-            { "key": "name", "value": "John" },
-            { "key": "page", "value": "0" },
-            { "key": "size", "value": "10" }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Create Order",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "1"
+              ]
+            }
           }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"item\": \"Book\",\n  \"userId\": 1\n}"
         },
-        "url": {
-          "raw": "http://localhost:8080/orders",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["orders"]
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Shahul Updated\",\n  \"email\": \"shahul_updated@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/users/search?name=Shahul&page=0&size=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Shahul"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "Orders by User Name",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://localhost:8080/orders/user?name=John",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["orders", "user"],
-          "query": [
-            { "key": "name", "value": "John" }
-          ]
+      "name": "Order Management",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"item\": \"Laptop\",\n  \"userId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Orders by User Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/orders/user?name=Shahul",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "orders",
+                "user"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Shahul"
+                }
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "External Google",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://localhost:8080/external/google",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8080",
-          "path": ["external", "google"]
+      "name": "External API",
+      "item": [
+        {
+          "name": "External Google Proxy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/external/google",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "external",
+                "google"
+              ]
+            }
+          }
         }
-      }
+      ]
     }
   ]
 }
-
