@@ -198,12 +198,12 @@
       "name": "External API",
       "item": [
         {
-          "name": "External Google Proxy",
+          "name": "Get Posts",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/external/google",
+              "raw": "http://localhost:8080/external/jsonplaceholder/posts",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -211,7 +211,72 @@
               "port": "8080",
               "path": [
                 "external",
-                "google"
+                "jsonplaceholder",
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Post by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/external/jsonplaceholder/posts/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "external",
+                "jsonplaceholder",
+                "posts",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Comments by Post ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/external/jsonplaceholder/posts/1/comments",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "external",
+                "jsonplaceholder",
+                "posts",
+                "1",
+                "comments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get External User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/external/jsonplaceholder/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "external",
+                "jsonplaceholder",
+                "users",
+                "1"
               ]
             }
           }
